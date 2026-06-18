@@ -42,54 +42,54 @@ import { NextRequest } from "next/server";
 
 export const runtime = "nodejs";
 
-interface IncomingMessage {
-  role: "user" | "assistant" | "system";
-  content: string;
-}
+// interface IncomingMessage {
+//   role: "user" | "assistant" | "system";
+//   content: string;
+// }
 
-function buildMockReply(messages: IncomingMessage[], modelId: string): string {
-  const lastUser = [...messages].reverse().find((m) => m.role === "user");
-  const prompt = lastUser?.content?.trim() || "";
+// function buildMockReply(messages: IncomingMessage[], modelId: string): string {
+//   const lastUser = [...messages].reverse().find((m) => m.role === "user");
+//   const prompt = lastUser?.content?.trim() || "";
 
-  const intro = modelId === "mock-thoughtful"
-    ? "Let me think through this carefully before answering.\n\n"
-    : "";
+//   const intro = modelId === "mock-thoughtful"
+//     ? "Let me think through this carefully before answering.\n\n"
+//     : "";
 
-  if (!prompt) {
-    return intro + "I didn't receive any text to respond to. Try typing a message below.";
-  }
+//   if (!prompt) {
+//     return intro + "I didn't receive any text to respond to. Try typing a message below.";
+//   }
 
-  // A few canned behaviors so the mock feels alive without a real model.
-  if (/```|code|function|component|bug/i.test(prompt)) {
-    return (
-      intro +
-      `Here's a small example responding to "${prompt.slice(0, 60)}":\n\n` +
-      "```javascript\n" +
-      "function greet(name) {\n" +
-      "  return `Hello, ${name}! This is a mock response.`;\n" +
-      "}\n\n" +
-      "console.log(greet(\"world\"));\n" +
-      "```\n\n" +
-      "This is placeholder output from the mock API route at `src/app/api/chat/route.ts`. " +
-      "Swap in a real model call there and responses like this will come from the actual backend instead."
-    );
-  }
+//   // A few canned behaviors so the mock feels alive without a real model.
+//   if (/```|code|function|component|bug/i.test(prompt)) {
+//     return (
+//       intro +
+//       `Here's a small example responding to "${prompt.slice(0, 60)}":\n\n` +
+//       "```javascript\n" +
+//       "function greet(name) {\n" +
+//       "  return `Hello, ${name}! This is a mock response.`;\n" +
+//       "}\n\n" +
+//       "console.log(greet(\"world\"));\n" +
+//       "```\n\n" +
+//       "This is placeholder output from the mock API route at `src/app/api/chat/route.ts`. " +
+//       "Swap in a real model call there and responses like this will come from the actual backend instead."
+//     );
+//   }
 
-  if (/^(hi|hey|hello|yo)\b/i.test(prompt)) {
-    return intro + "Hey there! This is a mock streaming response so you can see the chat UI in action — connect a real backend in `src/app/api/chat/route.ts` whenever you're ready.";
-  }
+//   if (/^(hi|hey|hello|yo)\b/i.test(prompt)) {
+//     return intro + "Hey there! This is a mock streaming response so you can see the chat UI in action — connect a real backend in `src/app/api/chat/route.ts` whenever you're ready.";
+//   }
 
-  return (
-    intro +
-    `You said: "${prompt}"\n\n` +
-    "This response is being streamed token-by-token from a mock endpoint so you can test the interface end-to-end — typing indicators, markdown rendering, code blocks, and message history all work the same way they will once a real model is wired in.\n\n" +
-    "A few things worth trying right now:\n\n" +
-    "- Start a new conversation from the sidebar\n" +
-    "- Attach an image or file using the paperclip icon\n" +
-    "- Switch models using the selector at the top\n" +
-    "- Ask for some code to see syntax highlighting"
-  );
-}
+//   return (
+//     intro +
+//     `You said: "${prompt}"\n\n` +
+//     "This response is being streamed token-by-token from a mock endpoint so you can test the interface end-to-end — typing indicators, markdown rendering, code blocks, and message history all work the same way they will once a real model is wired in.\n\n" +
+//     "A few things worth trying right now:\n\n" +
+//     "- Start a new conversation from the sidebar\n" +
+//     "- Attach an image or file using the paperclip icon\n" +
+//     "- Switch models using the selector at the top\n" +
+//     "- Ask for some code to see syntax highlighting"
+//   );
+// }
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
